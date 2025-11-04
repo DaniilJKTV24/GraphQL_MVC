@@ -1,0 +1,214 @@
+/* Общие стили для body */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  background-color: #deeed6;
+  color: #333;
+}
+
+/* Стили для хедера */
+header {
+  background-color: rgba(139, 69, 19, .7);
+  color: forestgreen;
+  text-shadow: 1px 1px 1px black;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Основной контейнер */
+main {
+  padding: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Секции */
+.add-tank-section, .tank-list-section {
+  background-color: olivedrab;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: saddlebrown;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 10px;
+  margin-top: 0;
+}
+
+/* Стили для формы */
+#add-tank-form, #edit-tank-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input, .form-group textarea, .form-group select {
+  padding: 10px;
+  border: 1px solid saddlebrown;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+button[type="submit"] {
+  background-color: rgba(139, 69, 19, .7);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: rgba(139, 69, 19, .9);
+}
+
+/* Сетка для карточек игрушек */
+.tank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Стили для карточки игрушки */
+.tank-card {
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+}
+
+.tank-card:hover {
+  transform: translateY(-5px);
+}
+
+.tank-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.tank-card-content {
+  padding: 15px;
+  flex-grow: 1;
+}
+
+.tank-card-content h3 {
+  margin-top: 0;
+  color: saddlebrown;
+}
+
+.tank-card-content p {
+  color: black;
+  font-size: 0.9em;
+}
+
+.tank-card-content strong {
+  color: olivedrab;
+}
+
+.tank-card-content em {
+  font-size: 1.1em;
+}
+
+.tank-card-actions {
+  padding: 10px 15px;
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.tank-card-actions button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background-color 0.3s ease;
+}
+
+.edit-btn {
+  background-color: 	rgba(34, 139, 34, .8);
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: 	rgba(34, 139, 34, 1);
+}
+
+.delete-btn {
+  background-color: rgba(139, 69, 19, .8);
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: rgba(139, 69, 19, 1);
+}
+
+/* Стили для футера */
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 20px;
+  color: #777;
+}
+
+/* Стили для модального окна */
+.modal {
+  display: none; /* Скрыто по умолчанию */
+  position: fixed; /* Оставаться на месте */
+  z-index: 1; /* Сидеть на вершине */
+  left: 0;
+  top: 0;
+  width: 100%; /* Полная ширина */
+  height: 100%; /* Полная высота */
+  overflow: auto; /* Включить прокрутку, если нужно */
+  background-color: rgba(0,0,0,0.4); /* Черный с непрозрачностью */
+}
+
+.modal-content {
+  background-color: #deeed6;
+  margin: 15% auto; /* 15% сверху и по центру */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%; /* Может быть больше или меньше, в зависимости от размера экрана */
+  max-width: 600px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.close-button {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+}
+
+.close-button:hover,
+.close-button:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}

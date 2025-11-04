@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World of Tanks</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>"World of Tanks"</h1>
+  </header>
+
+  <main>
+    <section class="add-tank-section">
+      <h2>Add a New Tank</h2>
+      <form id="add-tank-form">
+        <h3>Tank Information</h3>
+
+        <!-- Tank Name -->
+        <div class="form-group">
+          <label for="tank-name">Tank Name:</label>
+          <input type="text" id="tank-name" name="tankName" required>
+        </div>
+
+        <!-- Country of Origin -->
+        <div class="form-group">
+          <label for="country">Country of Origin:</label>
+          <input type="text" id="country" name="country">
+        </div>
+
+        <!-- Year Introduced -->
+        <div class="form-group">
+          <label for="year-introduced">Year Introduced:</label>
+          <input type="number" id="year-introduced" name="yearIntroduced" min="1900" max="2025">
+        </div>
+
+        <!-- Armor Thickness -->
+        <div class="form-group">
+          <label for="armor">Armor Thickness (mm):</label>
+          <input type="number" id="armor" name="armorThickness" min="0">
+        </div>
+
+        <!-- Main Armament -->
+        <div class="form-group">
+          <label for="armament">Main Armament:</label>
+          <input type="text" id="armament" name="mainArmament">
+        </div>
+
+        <!-- Crew Size -->
+        <div class="form-group">
+          <label for="crew-size">Crew Size:</label>
+          <input type="number" id="crew-size" name="crewSize" min="1">
+        </div>
+
+        <!-- Tank Type -->
+        <div class="form-group">
+          <label for="tank-type">Tank Type:</label>
+          <select id="tank-type" name="tankType">
+            <option value="">Select type</option>
+            <option value="Light">Light</option>
+            <option value="Medium">Medium</option>
+            <option value="Heavy">Heavy</option>
+            <option value="Main Battle Tank">Main Battle Tank</option>
+            <option value="Tank Destroyer">Tank Destroyer</option>
+          </select>
+        </div>
+
+        <!-- Operational Range -->
+        <div class="form-group">
+          <label for="range">Operational Range (km):</label>
+          <input type="number" id="range" name="range" min="0">
+        </div>
+
+        <!-- Speed -->
+        <div class="form-group">
+          <label for="speed">Speed (km/h):</label>
+          <input type="number" id="speed" name="speed" min="0">
+        </div>
+
+        <!-- Historical Notes -->
+        <div class="form-group">
+          <label for="notes">Historical Notes:</label>
+          <textarea id="notes" name="historicalNotes" rows="4" cols="50"></textarea>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group">
+          <!-- <label for="image">Upload Image:</label>
+          <input type="file" id="image" name="tankImage" accept="image/*"> -->
+          <label for="image">Upload Image:</label>
+          <input type="text" id="image" name="tankImage">
+        </div>
+        <!-- Submit Button -->
+        <button type="submit">Save Tank</button>
+      </form>
+
+    </section>
+
+    <!-- Section for displaying the list of tanks -->
+    <section class="tank-list-section">
+      <h2>Tanks Catalog</h2>
+      <div id="tank-list" class="tank-grid">
+        <!-- Tank cards will be inserted here by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 World of Tanks</p>
+  </footer>
+
+  <!-- Edit Tank Modal -->
+  <div id="edit-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <h2>Edit the Tank</h2>
+      <form id="edit-tank-form">
+        <input type="hidden" id="edit-tank-id">
+
+        <!-- Tank Name -->
+        <div class="form-group">
+          <label for="edit-tank-name">Tank Name:</label>
+          <input type="text" id="edit-tank-name" name="editTankName" required>
+        </div>
+
+        <!-- Country of Origin -->
+        <div class="form-group">
+          <label for="edit-country">Country of Origin:</label>
+          <input type="text" id="edit-country" name="editCountry">
+        </div>
+
+        <!-- Year Introduced -->
+        <div class="form-group">
+          <label for="edit-year-introduced">Year Introduced:</label>
+          <input type="number" id="edit-year-introduced" name="editYearIntroduced" min="1900" max="2025">
+        </div>
+
+        <!-- Armor Thickness -->
+        <div class="form-group">
+          <label for="edit-armor">Armor Thickness (mm):</label>
+          <input type="number" id="edit-armor" name="editArmorThickness" min="0">
+        </div>
+
+        <!-- Main Armament -->
+        <div class="form-group">
+          <label for="edit-armament">Main Armament:</label>
+          <input type="text" id="edit-armament" name="editMainArmament">
+        </div>
+
+        <!-- Crew Size -->
+        <div class="form-group">
+          <label for="edit-crew-size">Crew Size:</label>
+          <input type="number" id="edit-crew-size" name="editCrewSize" min="1">
+        </div>
+
+        <!-- Tank Type -->
+        <div class="form-group">
+          <label for="edit-tank-type">Tank Type:</label>
+          <select id="edit-tank-type" name="editTankType">
+            <option value="">Select type</option>
+            <option value="Light">Light</option>
+            <option value="Medium">Medium</option>
+            <option value="Heavy">Heavy</option>
+            <option value="Tank Destroyer">Tank Destroyer</option>
+          </select>
+        </div>
+
+        <!-- Operational Range -->
+        <div class="form-group">
+          <label for="edit-range">Operational Range (km):</label>
+          <input type="number" id="edit-range" name="editRange" min="0">
+        </div>
+
+        <!-- Speed -->
+        <div class="form-group">
+          <label for="edit-speed">Speed (km/h):</label>
+          <input type="number" id="edit-speed" name="editSpeed" min="0">
+        </div>
+
+        <!-- Historical Notes -->
+        <div class="form-group">
+          <label for="edit-notes">Historical Notes:</label>
+          <textarea id="edit-notes" name="editHistoricalNotes" rows="4" cols="50"></textarea>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group">
+          <!-- <label for="image">Upload Image:</label>
+        <input type="file" id="image" name="tankImage" accept="image/*"> -->
+          <label for="edit-image">Upload Image:</label>
+          <input type="text" id="edit-image" name="editTankImage">
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Connect JavaScript file -->
+  <script src="/app.js"></script>
+</body>
+
+</html>
